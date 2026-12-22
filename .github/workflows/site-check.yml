@@ -1,0 +1,108 @@
+name: Static site checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check HTML titles and internal links
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import quote, unquote, urljoin, urlsplit
+
+          root = Path.cwd().resolve()
+          host = "vividopal.co"
+          errors = []
+
+          class Page(HTMLParser):
+              def __init__(self, path):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = set()
+                  self.links = []
+                  self.title = []
+                  self.in_title = False
+                  self.feed(path.read_text(encoding="utf-8-sig"))
+                  self.close()
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.add(attrs["id"])
+                  if tag == "a":
+                      if attrs.get("name"):
+                          self.ids.add(attrs["name"])
+                      if attrs.get("href") is not None:
+                          self.links.append((self.getpos()[0], attrs["href"]))
+                  if tag == "title":
+                      self.in_title = True
+
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.in_title = False
+
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title.append(data)
+
+          pages = {}
+          for path in sorted(root.rglob("*.html")):
+              rel = path.relative_to(root)
+              if any(part.startswith(".") for part in rel.parts):
+                  continue
+              try:
+                  page = Page(path)
+                  pages[path.resolve()] = page
+                  if not "".join(page.title).strip():
+                      errors.append(f"{rel}: missing or empty title")
+              except (OSError, UnicodeError, ValueError) as exc:
+                  errors.append(f"{rel}: cannot parse ({exc})")
+
+          if root / "index.html" not in pages:
+              errors.append("Missing root index.html")
+
+          link_count = 0
+          for path, page in pages.items():
+              rel = path.relative_to(root)
+              route = rel.as_posix()
+              if route.endswith("/index.html") or route == "index.html":
+                  route = route[:-len("index.html")]
+              base = f"https://{host}/{quote(route)}"
+              for line, href in page.links:
+                  try:
+                      url = urlsplit(urljoin(base, href.strip()))
+                      if url.scheme not in ("http", "https") or url.hostname not in (host, "www." + host):
+                          continue
+                      link_count += 1
+                      destination = (root / unquote(url.path).lstrip("/")).resolve()
+                      if not destination.is_relative_to(root):
+                          raise ValueError("link leaves site root")
+                      if destination.is_dir():
+                          destination /= "index.html"
+                      if not destination.is_file():
+                          errors.append(f"{rel}:{line}: missing target {href!r}")
+                      elif destination in pages and url.fragment:
+                          anchor = unquote(url.fragment)
+                          if anchor not in pages[destination].ids:
+                              errors.append(f"{rel}:{line}: missing anchor {href!r}")
+                  except (ValueError, OSError) as exc:
+                      errors.append(f"{rel}:{line}: invalid link {href!r} ({exc})")
+
+          print(f"Checked {len(pages)} HTML pages and {link_count} internal links.")
+          if errors:
+              for error in errors:
+                  print(error)
+              raise SystemExit(1)
+          print("All HTML titles and internal links passed.")
+          PY
