@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vivid Opal Lab | Digital Creator Management</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Digital creator management: learn about brand strategy, content support, collaboration and our independent creator enquiry process.">
     <style>
         :root {
             --blush: #f9e8e8;
@@ -379,6 +380,62 @@
             .cards-grid { grid-template-columns: 1fr; }
             .cta-band { margin: 0 4% 70px; padding: 70px 8%; }
         }
+
+        /* Clear applications, process and trust */
+        .hero { min-height: 640px; }
+        .hero-left { padding-top: 68px; padding-bottom: 68px; }
+        .hero-left p { margin-bottom: 26px; font-size: 1.02rem; font-weight: 400; }
+        .hero-btns a { text-align:center; padding: 15px 23px; min-height: 48px; }
+        .hero-left .eligibility { margin:18px 0 0; font-size: .82rem; color: #715b5b; line-height:1.65; }
+        .eligibility a,.faq-list a { color: #795056; text-decoration: underline; text-underline-offset: 3px; }
+        .process { padding: 78px 8%; background: var(--champagne); scroll-margin-top: 96px; }
+        .process .section-header, .faq .section-header { margin-bottom: 40px; }
+        .process-grid { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+        .process-grid li { background: var(--white); border:1px solid rgba(232,180,184,.55); border-radius:18px; padding:26px 22px; }
+        .step-no { font-family: 'Cormorant Garamond',serif; font-size: 2rem; color:#795056; font-weight:600; }
+        .process-grid h3 { font-size:1.08rem; margin:12px 0 8px; font-weight:600; }
+        .process-grid p, .faq-list p { font-size:.95rem; line-height:1.75; color:#715b5b; }
+        .faq { padding: 80px 8%; scroll-margin-top:96px; }
+        .faq-list { max-width: 860px; margin:auto; }
+        .faq-list details { border-bottom:1px solid rgba(232,180,184,.6); padding: 16px 0; }
+        .faq-list summary { font-weight:600; padding:8px 0; cursor:pointer; line-height:1.45; }
+        .faq-list details p { padding:8px 0 12px; }
+        .cta-actions { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; position:relative; z-index:1; }
+        .cta-actions .btn-light { padding:16px 28px; }
+        .cta-band .cta-note { margin:18px auto 0; color:rgba(255,255,255,.85); font-size:.83rem; }
+        .cta-band .contact-row { margin:20px auto 0; }
+        .cta-band .contact-row a { color:#f7e2e5; text-decoration:underline; text-underline-offset:3px; }
+        :focus-visible { outline: 3px solid #795056; outline-offset:4px; }
+        .cta-band :focus-visible { outline-color:#f7e2e5; }
+        .hero-left h1 { font-size:clamp(2.7rem,4.7vw,4.7rem); }
+        @media (max-width: 900px) {
+            .hero { min-height:0; }
+            .hero-left { padding: 56px 8% 46px; }
+            .hero-right { min-height:0; padding: 38px 8%; }
+            .process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .services,.process,.faq { padding:62px 7%; }
+            .section-header { margin-bottom:40px; }
+        }
+        @media (max-width: 550px) {
+            nav { padding:15px 5%; flex-wrap:wrap; gap:12px; position:relative; }
+            .nav-links { gap:14px; flex-wrap: wrap; }
+            .nav-links a { letter-spacing:.8px; font-size:.72rem; }
+            .nav-links a.contact-btn { padding:8px 14px; }
+            .hero-left { padding:40px 6% 36px; }
+            .hero-left h1 { font-size:clamp(2.45rem,10vw,3.4rem); margin-bottom:22px; }
+            .hero-btns a,.cta-actions a { flex:1 1 100%; }
+            .process-grid { grid-template-columns:1fr; }
+            .service-card { padding:32px 26px; }
+            .cta-band { padding:52px 7%; }
+            .footer-bottom { gap:14px; flex-wrap:wrap; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+
+        .service-card a { color:#795056; text-decoration:underline; text-underline-offset:3px; }
+        [lang="th"] { font-family:'Noto Sans Thai','DM Sans',sans-serif; }
+        .hero-btns [lang="th"], .cta-actions [lang="th"] { letter-spacing:0; text-transform:none; }
+        .section-header p { color:#715b5b; }
     </style>
 </head>
 <body>
@@ -387,7 +444,8 @@
     <a href="index.html" class="logo">Vivid Opal<span>.</span>Lab</a>
     <div class="nav-links">
         <a href="#about">About</a>
-        <a href="/th/">Career</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="/th/" lang="th">ภาษาไทย</a>
         <a href="mailto:admin@vividopal.co" class="contact-btn">Contact</a>
     </div>
 </nav>
@@ -395,22 +453,23 @@
 <section class="hero" id="about">
     <div class="hero-left">
         <div class="eyebrow">Digital Creator Agency</div>
-        <h1>Your Brand.<br><em>Your Rules.</em><br>Global Reach.</h1>
-        <p>Vivid Opal Lab is a boutique agency helping ambitious digital creators build, grow, and monetise their personal brand — with full privacy and professional support.</p>
+        <h1>Build your brand.<br><em>Create on your terms.</em></h1>
+        <p>Vivid Opal Lab works with independent adult digital creators on brand strategy, account management, content support and monetisation. Explore a collaboration that fits your goals.</p>
         <div class="hero-btns">
-            <a href="mailto:admin@vividopal.co" class="btn-main">Inquire Access</a>
-            <a href="/th/" class="btn-ghost">Join Network</a>
+            <a href="https://form.typeform.com/to/vnguJNhG" class="btn-main">Creator enquiry (English)</a>
+            <a href="https://form.typeform.com/to/gsmOtfqI" class="btn-ghost" lang="th">สมัคร (ภาษาไทย)</a>
         </div>
+        <p class="eligibility">18+ only. No upfront fees. An enquiry is not a contract. <a href="privacy.html">Privacy policy</a></p>
     </div>
     <div class="hero-right">
         <div class="floating-cards">
             <div class="stat-card">
                 <div class="stat-card-label">Privacy Protection</div>
-                <div class="stat-card-val">100% <span>Guaranteed</span></div>
+                <div class="stat-card-val">Privacy <span>Policy</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-card-label">Management Style</div>
-                <div class="stat-card-val">Complete <span>Service</span></div>
+                <div class="stat-card-label">Fee model</div>
+                <div class="stat-card-val">No <span>Upfront Fees</span></div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-label">US Registered</div>
@@ -419,7 +478,7 @@
             <div class="pill-tags">
                 <span class="pill">Brand Growth</span>
                 <span class="pill">Creator Support</span>
-                <span class="pill">Asset Protection</span>
+                <span class="pill">Content Rights</span>
                 <span class="pill">Global Reach</span>
             </div>
         </div>
@@ -437,28 +496,50 @@
         <div class="service-card">
             <div class="service-icon">✦</div>
             <h3>Brand Management</h3>
-            <p>Strategic growth plans designed for high-performance creators, focusing on long-term visibility and lasting impact.</p>
+            <p>Brand positioning, promotional strategy and audience development, tailored to the goals agreed with each creator.</p>
         </div>
         <div class="service-card">
             <div class="service-icon">◇</div>
             <h3>Creator Support</h3>
-            <p>Comprehensive backend management and insights to streamline your professional digital presence every step of the way.</p>
+            <p>Support with account management, content post-production, audience engagement and performance reporting.</p>
         </div>
         <div class="service-card">
             <div class="service-icon">○</div>
-            <h3>Asset Protection</h3>
-            <p>Secure management of your digital intellectual property, ensuring absolute privacy and full ownership control under US law.</p>
+            <h3>Content &amp; identity</h3>
+            <p>Discuss privacy, promotional approval, content licences and brand assets before committing. Read our <a href="tos.html">Terms of Service</a> for the ownership and licensing model.</p>
         </div>
     </div>
 </section>
 
-<section class="cta-band">
-    <h2>Ready to <em>Scale?</em></h2>
-    <p>Join our exclusive network of elite digital brand ambassadors and start building your future today.</p>
-    <a href="/th/" class="btn-light">Join The Network</a>
-    <p style="margin-top: 24px; position: relative; z-index: 1;">
-        <a href="https://line.me/R/ti/p/@vividopal" style="color: rgba(255,255,255,0.5); font-size: 0.78rem; letter-spacing: 1.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px;" target="_blank">💬 Chat on LINE →</a>
-    </p>
+
+<section class="process" id="how-it-works">
+    <div class="section-header"><h2>How it <em>works</em></h2><p>Four steps, with no commitment until you review the agreement.</p></div>
+    <ol class="process-grid">
+        <li><div class="step-no">01</div><h3>Send an enquiry</h3><p>Complete the short form in your preferred language.</p></li>
+        <li><div class="step-no">02</div><h3>Review</h3><p>We review the information you choose to share.</p></li>
+        <li><div class="step-no">03</div><h3>Discuss</h3><p>If there is a fit, discuss services, privacy, commission and goals.</p></li>
+        <li><div class="step-no">04</div><h3>Confirm collaboration</h3><p>Review the written agreement and decide whether to proceed.</p></li>
+    </ol>
+</section>
+<section class="faq" id="faq">
+    <div class="section-header"><h2>Frequently asked <em>questions</em></h2></div>
+    <div class="faq-list">
+        <details><summary>Who can enquire?</summary><p>Independent digital creators aged 18 and over. Age verification is required before any content is produced or published.</p></details>
+        <details><summary>Is there an upfront fee?</summary><p>Our published terms use a performance-based commission model with no upfront, registration or advance payment fees. The agreement sets out the applicable commission and settlement details.</p></details>
+        <details><summary>What about my identity and rights?</summary><p>Our privacy policy explains data collection, use and requests for access, correction or deletion. The terms explain content licences, likeness rights, brand assets and account administration. Read both before signing.</p></details>
+        <details><summary>Does submitting the form commit me?</summary><p>No. An enquiry starts a conversation. Review the collaboration terms before deciding whether to proceed.</p></details>
+        <details><summary>What if I have other questions?</summary><p>Contact us at <a href="mailto:admin@vividopal.co">admin@vividopal.co</a> or <a href="https://line.me/R/ti/p/@vividopal">LINE @vividopal</a>.</p></details>
+    </div>
+</section>
+<section class="cta-band" id="apply">
+    <h2>Explore a <em>collaboration.</em></h2>
+    <p>Choose your preferred language to start a creator enquiry.</p>
+    <div class="cta-actions">
+        <a href="https://form.typeform.com/to/vnguJNhG" class="btn-light">Enquire in English</a>
+        <a href="https://form.typeform.com/to/gsmOtfqI" class="btn-light" lang="th">สมัครภาษาไทย</a>
+    </div>
+    <p class="cta-note">18+ only · No upfront fees · No commitment at this stage</p>
+    <p class="contact-row"><a href="https://line.me/R/ti/p/@vividopal">Chat on LINE</a> · <a href="mailto:admin@vividopal.co">Email us</a></p>
 </section>
 
 <footer>
