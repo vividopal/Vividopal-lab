@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Career | Vivid Opal Lab</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta name="description" content="บริการจัดการแบรนด์และสนับสนุนครีเอเตอร์ดิจิทัลอิสระ เรียนรู้ขั้นตอนการร่วมงานและส่งแบบฟอร์มแสดงความสนใจ">
     <style>
         :root {
             --blush: #f9e8e8;
@@ -383,6 +384,62 @@
             .cta-band { margin: 0 4% 70px; padding: 70px 8%; }
             footer { flex-direction: column; }
         }
+
+        /* Clear applications, process and trust */
+        .hero { min-height: 640px; }
+        .hero-left { padding-top: 68px; padding-bottom: 68px; }
+        .hero-left p { margin-bottom: 26px; font-size: 1.02rem; font-weight: 400; }
+        .hero-btns a { text-align:center; padding: 15px 23px; min-height: 48px; }
+        .hero-left .eligibility { margin:18px 0 0; font-size: .82rem; color: #715b5b; line-height:1.65; }
+        .eligibility a,.faq-list a { color: #795056; text-decoration: underline; text-underline-offset: 3px; }
+        .process { padding: 78px 8%; background: var(--champagne); scroll-margin-top: 96px; }
+        .process .section-header, .faq .section-header { margin-bottom: 40px; }
+        .process-grid { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+        .process-grid li { background: var(--white); border:1px solid rgba(232,180,184,.55); border-radius:18px; padding:26px 22px; }
+        .step-no { font-family: 'Cormorant Garamond',serif; font-size: 2rem; color:#795056; font-weight:600; }
+        .process-grid h3 { font-size:1.08rem; margin:12px 0 8px; font-weight:600; }
+        .process-grid p, .faq-list p { font-size:.95rem; line-height:1.75; color:#715b5b; }
+        .faq { padding: 80px 8%; scroll-margin-top:96px; }
+        .faq-list { max-width: 860px; margin:auto; }
+        .faq-list details { border-bottom:1px solid rgba(232,180,184,.6); padding: 16px 0; }
+        .faq-list summary { font-weight:600; padding:8px 0; cursor:pointer; line-height:1.45; }
+        .faq-list details p { padding:8px 0 12px; }
+        .cta-actions { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; position:relative; z-index:1; }
+        .cta-actions .btn-light { padding:16px 28px; }
+        .cta-band .cta-note { margin:18px auto 0; color:rgba(255,255,255,.85); font-size:.83rem; }
+        .cta-band .contact-row { margin:20px auto 0; }
+        .cta-band .contact-row a { color:#f7e2e5; text-decoration:underline; text-underline-offset:3px; }
+        :focus-visible { outline: 3px solid #795056; outline-offset:4px; }
+        .cta-band :focus-visible { outline-color:#f7e2e5; }
+        .hero-left h1 { font-size:clamp(2.7rem,4.7vw,4.7rem); }
+        @media (max-width: 900px) {
+            .hero { min-height:0; }
+            .hero-left { padding: 56px 8% 46px; }
+            .hero-right { min-height:0; padding: 38px 8%; }
+            .process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .services,.process,.faq { padding:62px 7%; }
+            .section-header { margin-bottom:40px; }
+        }
+        @media (max-width: 550px) {
+            nav { padding:15px 5%; flex-wrap:wrap; gap:12px; position:relative; }
+            .nav-links { gap:14px; flex-wrap: wrap; }
+            .nav-links a { letter-spacing:.8px; font-size:.72rem; }
+            .nav-links a.contact-btn { padding:8px 14px; }
+            .hero-left { padding:40px 6% 36px; }
+            .hero-left h1 { font-size:clamp(2.45rem,10vw,3.4rem); margin-bottom:22px; }
+            .hero-btns a,.cta-actions a { flex:1 1 100%; }
+            .process-grid { grid-template-columns:1fr; }
+            .service-card { padding:32px 26px; }
+            .cta-band { padding:52px 7%; }
+            .footer-bottom { gap:14px; flex-wrap:wrap; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+
+        .service-card a { color:#795056; text-decoration:underline; text-underline-offset:3px; }
+        [lang="th"] { font-family:'Noto Sans Thai','DM Sans',sans-serif; }
+        .hero-btns [lang="th"], .cta-actions [lang="th"] { letter-spacing:0; text-transform:none; }
+        .section-header p { color:#715b5b; }
     </style>
 </head>
 <body>
@@ -390,8 +447,8 @@
 <nav>
     <a href="/" class="logo">Vivid Opal<span>.</span>Lab</a>
     <div class="nav-links">
-        <a href="/#about">About</a>
-        <a href="/th/" class="active">Career</a>
+        <a href="/">English</a>
+        <a href="#how-it-works">ขั้นตอน</a>
         <a href="mailto:admin@vividopal.co" class="contact-btn">Contact</a>
     </div>
 </nav>
@@ -399,22 +456,23 @@
 <section class="hero">
     <div class="hero-left">
         <div class="eyebrow">Digital Creator Agency</div>
-        <h1>เติบโตสู่ระดับโลก<br>ไปกับเรา</h1>
-        <p>Vivid Opal Lab เปิดรับครีเอเตอร์ที่มีความมุ่งมั่นเพื่อขยายแบรนด์ดิจิทัลสู่ระดับสากล ผ่านการจัดการระดับมืออาชีพและโครงสร้างพื้นฐานที่ปลอดภัยที่สุดจากสหรัฐอเมริกา</p>
+        <h1>สร้างแบรนด์ในแบบของคุณ<br>เติบโตไปด้วยกัน</h1>
+        <p>Vivid Opal Lab ร่วมงานกับครีเอเตอร์ดิจิทัลอิสระที่มีอายุ 18 ปีขึ้นไป เพื่อวางกลยุทธ์แบรนด์ จัดการบัญชี สนับสนุนการสร้างคอนเทนต์ และสร้างรายได้ตามแนวทางที่ตกลงร่วมกัน</p>
         <div class="hero-btns">
-            <a href="https://form.typeform.com/to/gsmOtfqI" class="btn-main">สมัครร่วมงานกับเรา</a>
-            <a href="mailto:admin@vividopal.co" class="btn-ghost">ติดต่อเรา</a>
+            <a href="https://form.typeform.com/to/gsmOtfqI" class="btn-main">สมัคร (ภาษาไทย)</a>
+            <a href="https://form.typeform.com/to/vnguJNhG" class="btn-ghost" lang="en">Apply in English</a>
         </div>
+        <p class="eligibility">อายุ 18 ปีขึ้นไป • ไม่มีค่าธรรมเนียมล่วงหน้า • การส่งแบบฟอร์มไม่ใช่การทำสัญญา <a href="/privacy.html">นโยบายความเป็นส่วนตัว (English)</a></p>
     </div>
     <div class="hero-right">
         <div class="floating-cards">
             <div class="stat-card">
                 <div class="stat-card-label">Privacy Protection</div>
-                <div class="stat-card-val">100% <span>Guaranteed</span></div>
+                <div class="stat-card-val">Privacy <span>Policy</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-card-label">Management Style</div>
-                <div class="stat-card-val">Complete <span>Service</span></div>
+                <div class="stat-card-label">Fee model</div>
+                <div class="stat-card-val">No <span>Upfront Fees</span></div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-label">US Registered</div>
@@ -441,31 +499,50 @@
         <div class="service-card">
             <div class="service-icon">✦</div>
             <h3>Brand Growth</h3>
-            <p>แผนการเติบโตเชิงกลยุทธ์ที่ออกแบบมาเพื่อครีเอเตอร์ระดับพรีเมียม โดยเน้นการสร้างตัวตนในตลาดโลกอย่างยั่งยืน</p>
+            <p>วางตำแหน่งแบรนด์ กลยุทธ์การโปรโมต และการพัฒนาฐานผู้ชมตามเป้าหมายที่ตกลงร่วมกัน</p>
         </div>
         <div class="service-card">
             <div class="service-icon">◇</div>
             <h3>Creator Support</h3>
-            <p>การจัดการหลังบ้านที่ครบวงจรและข้อมูลเชิงลึก เพื่อให้ภาพลักษณ์ดิจิทัลของคุณมีความเป็นมืออาชีพและโดดเด่นที่สุด</p>
+            <p>สนับสนุนการจัดการบัญชี การตัดต่อคอนเทนต์ การมีส่วนร่วมของผู้ชม และรายงานผลการดำเนินงาน</p>
         </div>
         <div class="service-card">
             <div class="service-icon">○</div>
-            <h3>Asset Protection</h3>
-            <p>การจัดการทรัพย์สินทางปัญญากับความเป็นส่วนตัวและการควบคุมที่เป็นของคุณอย่างสมบูรณ์ภายใต้กฎหมายสหรัฐฯ</p>
+            <h3>คอนเทนต์และตัวตน</h3>
+            <p>พูดคุยเรื่องความเป็นส่วนตัว การอนุมัติการโปรโมต สิทธิการใช้คอนเทนต์และทรัพย์สินของแบรนด์ก่อนตัดสินใจ อ่านรายละเอียดใน <a href="/tos.html">ข้อกำหนดการให้บริการ (English)</a></p>
         </div>
     </div>
 </section>
 
-<section class="cta-band">
-    <h2>พร้อมเริ่มต้นแล้วหรือยัง?</h2>
-    <p>เข้าร่วมเครือข่ายครีเอเตอร์ระดับแนวหน้าของเราเพื่อก้าวสู่ความสำเร็จในระดับสากล</p>
-    <a href="https://form.typeform.com/to/gsmOtfqI" class="btn-light">สมัครเลย</a>
-    <p style="margin-top: 24px; position: relative; z-index: 1;">
-        <a href="https://line.me/R/ti/p/@vividopal" style="color: rgba(255,255,255,0.5); font-size: 0.78rem; letter-spacing: 1.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px;" target="_blank">💬 LINE: @vividopal</a>
-    </p>
-    <p style="margin-top: 16px; position: relative; z-index: 1;">
-        <a href="https://form.typeform.com/to/vnguJNhG" style="color: rgba(255,255,255,0.4); font-size: 0.78rem; letter-spacing: 1.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px;" onmouseover="this.style.color='rgba(255,255,255,0.75)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Apply in English →</a>
-    </p>
+
+<section class="process" id="how-it-works">
+    <div class="section-header"><h2>ขั้นตอนการร่วมงาน</h2><p>สี่ขั้นตอน ก่อนตัดสินใจร่วมงานหลังจากอ่านข้อตกลง</p></div>
+    <ol class="process-grid">
+        <li><div class="step-no">01</div><h3>ส่งแบบฟอร์ม</h3><p>กรอกแบบฟอร์มสั้น ๆ ในภาษาที่คุณสะดวก</p></li>
+        <li><div class="step-no">02</div><h3>พิจารณาข้อมูล</h3><p>เราพิจารณาข้อมูลที่คุณเลือกแบ่งปัน</p></li>
+        <li><div class="step-no">03</div><h3>พูดคุยกัน</h3><p>หากเหมาะสม พูดคุยเรื่องบริการ ความเป็นส่วนตัว ค่าคอมมิชชัน และเป้าหมาย</p></li>
+        <li><div class="step-no">04</div><h3>ยืนยันความร่วมมือ</h3><p>อ่านข้อตกลงเป็นลายลักษณ์อักษร แล้วตัดสินใจว่าจะร่วมงานหรือไม่</p></li>
+    </ol>
+</section>
+<section class="faq" id="faq">
+    <div class="section-header"><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="faq-list">
+        <details><summary>ใครสามารถสมัครได้บ้าง?</summary><p>ครีเอเตอร์ดิจิทัลอิสระที่อายุ 18 ปีขึ้นไป ต้องยืนยันอายุก่อนผลิตหรือเผยแพร่คอนเทนต์</p></details>
+        <details><summary>มีค่าใช้จ่ายล่วงหน้าหรือไม่?</summary><p>ตามข้อกำหนดการให้บริการ เราใช้รูปแบบค่าคอมมิชชันตามผลงาน ไม่มีค่าธรรมเนียมล่วงหน้า ค่าลงทะเบียน หรือเงินจ่ายล่วงหน้า รายละเอียดค่าคอมมิชชันและการชำระเงินระบุในข้อตกลง</p></details>
+        <details><summary>ความเป็นส่วนตัวและสิทธิของฉันเป็นอย่างไร?</summary><p>นโยบายความเป็นส่วนตัวอธิบายการเก็บและใช้ข้อมูล รวมถึงการขอเข้าถึง แก้ไข หรือลบข้อมูล ข้อกำหนดการให้บริการอธิบายสิทธิการใช้คอนเทนต์ สิทธิในภาพลักษณ์ ทรัพย์สินของแบรนด์ และการดูแลบัญชี โปรดอ่านทั้งสองฉบับก่อนลงนาม</p></details>
+        <details><summary>ส่งแบบฟอร์มแล้วต้องร่วมงานหรือไม่?</summary><p>ไม่จำเป็น แบบฟอร์มเป็นเพียงการเริ่มต้นพูดคุย คุณสามารถอ่านเงื่อนไขและตัดสินใจว่าจะร่วมงานหรือไม่</p></details>
+        <details><summary>ถ้ามีคำถามเพิ่มเติม ติดต่อที่ไหน?</summary><p>ติดต่อ <a href="mailto:admin@vividopal.co">admin@vividopal.co</a> หรือ <a href="https://line.me/R/ti/p/@vividopal">LINE @vividopal</a></p></details>
+    </div>
+</section>
+<section class="cta-band" id="apply">
+    <h2>สนใจร่วมงานกับเรา?</h2>
+    <p>เลือกภาษาที่คุณสะดวกเพื่อเริ่มต้นส่งข้อมูลแสดงความสนใจ</p>
+    <div class="cta-actions">
+        <a href="https://form.typeform.com/to/gsmOtfqI" class="btn-light">สมัครภาษาไทย</a>
+        <a href="https://form.typeform.com/to/vnguJNhG" class="btn-light" lang="en">Apply in English</a>
+    </div>
+    <p class="cta-note">อายุ 18 ปีขึ้นไป · ไม่มีค่าธรรมเนียมล่วงหน้า · ไม่มีข้อผูกมัดในขั้นตอนนี้</p>
+    <p class="contact-row"><a href="https://line.me/R/ti/p/@vividopal">แชตผ่าน LINE</a> · <a href="mailto:admin@vividopal.co">อีเมล</a></p>
 </section>
 
 <footer>
